@@ -18,6 +18,7 @@ static const char *match(const char *line, const char *cmd)
     return line;
 }
 
+/* Returns 1 on success, 0 if there is no number, -1 if it does not fit */
 static int read_number(const char **p, long *out)
 {
     const char *s = *p;
@@ -33,7 +34,7 @@ static int read_number(const char **p, long *out)
         return 0;
     while (*s >= '0' && *s <= '9') {
         if (value > (2147483647L - (*s - '0')) / 10)
-            return 0;
+            return -1;
         value = value * 10 + (*s++ - '0');
     }
     *out = sign * value;
@@ -45,17 +46,20 @@ static void calc(const char *s)
 {
     long a, b, result;
     int overflow = 0;
+    int status;
     char op;
 
-    if (!read_number(&s, &a))
-        goto usage;
+    status = read_number(&s, &a);
+    if (status != 1)
+        goto bad_number;
     while (*s == ' ')
         s++;
     op = *s;
     if (op)
         s++;
-    if (!read_number(&s, &b))
-        goto usage;
+    status = read_number(&s, &b);
+    if (status != 1)
+        goto bad_number;
     while (*s == ' ')
         s++;
     if (*s)
@@ -84,6 +88,11 @@ static void calc(const char *s)
     console_putc('\n');
     return;
 
+bad_number:
+    if (status < 0) {
+        console_puts("number too large\n");
+        return;
+    }
 usage:
     console_puts("usage: calc <number> <+ - * / %> <number>\n");
 }

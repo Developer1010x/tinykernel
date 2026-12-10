@@ -76,7 +76,7 @@ Input is collected in a 128-byte buffer (127 characters plus the terminator), wi
 
 ## Testing
 
-Tested by hand-driven scripts in QEMU: each command over the serial port, keypresses through the QEMU monitor, and screenshots to check scrolling and `clear`. There is no automated test suite in the repository.
+Checked in QEMU: commands were sent over the serial port, keys were pressed through the QEMU monitor, and screenshots were used to check scrolling and `clear`. There is no automated test suite in the repository.
 
 ## Limitations
 

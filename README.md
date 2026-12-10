@@ -2,7 +2,7 @@
 
 A small 32-bit x86 kernel written in C and a little assembly. It boots in QEMU, prints to the screen, reads the keyboard and runs a tiny command shell.
 
-This was my OS project from 3rd semester, which I recreated after a long time.
+This was my OS project from my 3rd semester, which I recreated after a long time.
 
 ## Features
 
@@ -34,4 +34,5 @@ Type in the QEMU window or in the terminal. Press `Ctrl+Alt+G` if the window cap
 
 ## Documentation
 
-See [docs/DESIGN.md](docs/DESIGN.md) for how it works.
+- [Requirements](docs/REQUIREMENTS.md)
+- [Design](docs/DESIGN.md)
